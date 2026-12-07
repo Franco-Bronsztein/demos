@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demos por rubro · Medida Web</title>
+<meta name="description" content="Páginas de muestra por rubro, con varios diseños para elegir y el panel del negocio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f4f1ea; --ink: #16150f; --mut: #6b675e; --line: #d9d3c6; --acc: #e8743b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 Figtree, system-ui, sans-serif; }
+  .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
+  header { padding: clamp(40px, 8vw, 96px) 0 clamp(28px, 4vw, 48px); }
+  h1 { margin: 0; font: 700 clamp(2.4rem, 6vw, 4.4rem)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.035em; max-width: 14ch; }
+  header p { margin: 16px 0 0; color: var(--mut); max-width: 46ch; }
+  ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 26px 4px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: background .25s, padding .25s; }
+  li a:hover { background: #fff; padding-inline: 18px; }
+  .n { font: 500 1rem "Bricolage Grotesque", sans-serif; color: var(--mut); font-variant-numeric: tabular-nums; }
+  h2 { margin: 0; font: 700 clamp(1.5rem, 3vw, 2.2rem)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  .d { display: block; margin-top: 4px; color: var(--mut); font-size: .95rem; }
+  .c { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; white-space: nowrap; }
+  .c i { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bg); font-style: normal; transition: transform .25s, background .25s; }
+  li a:hover .c i { transform: translateX(4px); background: var(--acc); }
+  footer { padding: 40px 0 60px; color: var(--mut); font-size: .875rem; }
+  @media (max-width: 600px) { li a { grid-template-columns: 2.2rem minmax(0, 1fr); } .c { grid-column: 2; } }
+</style>
+</head>
+<body>
+<header class="wrap"><h1>Demos por rubro</h1><p>Cada demo tiene varios diseños para elegir abajo (Diseño 1, 2, 3…) y el panel del negocio para mostrarle al cliente.</p></header>
+<main class="wrap"><ol id="lista"></ol></main>
+<footer class="wrap">Medida Web · las fotos, precios y nombres son de ejemplo.</footer>
+<script>
+/* Para sumar una demo nueva: agregá una línea acá (carpeta, nombre, cantidad de diseños y qué tiene). */
+const DEMOS = [
+  { carpeta: 'unas', nombre: 'Uñas', disenos: 6, txt: 'Turnos online con seña, panel con agenda y reporte. Incluye catálogo de opcionales.' },
+  { carpeta: 'tatuajes', nombre: 'Tatuajes', disenos: 4, txt: 'Zona del cuerpo, fotos de referencia, presupuesto y turnos.' },
+  { carpeta: 'petshop', nombre: 'Pet shop', disenos: 6, txt: 'Tienda con talles y lista por WhatsApp. Cuatro diseños con turnos de baño y peluquería, dos solo tienda.' },
+  { carpeta: 'ferreteria', nombre: 'Ferretería', disenos: 5, txt: 'Tienda con medidas y lista por WhatsApp, turnos de mostrador (llaves, cortes, color) y panel.' }
+];
+document.getElementById('lista').innerHTML = DEMOS.map((d, i) => `<li><a href="${d.carpeta}/index.html"><span class="n">${String(i + 1).padStart(2, '0')}</span><span><h2>${d.nombre}</h2><span class="d">${d.txt}</span></span><span class="c">${d.disenos} diseños <i aria-hidden="true">→</i></span></a></li>`).join('');
+</script>
+</body>
+</html>
