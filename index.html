@@ -38,7 +38,8 @@ const DEMOS = [
   { carpeta: 'unas', nombre: 'Uñas', disenos: 6, txt: 'Turnos online con seña, panel con agenda y reporte. Incluye catálogo de opcionales.' },
   { carpeta: 'tatuajes', nombre: 'Tatuajes', disenos: 4, txt: 'Zona del cuerpo, fotos de referencia, presupuesto y turnos.' },
   { carpeta: 'petshop', nombre: 'Pet shop', disenos: 6, txt: 'Tienda con talles y lista por WhatsApp. Cuatro diseños con turnos de baño y peluquería, dos solo tienda.' },
-  { carpeta: 'ferreteria', nombre: 'Ferretería', disenos: 5, txt: 'Tienda con medidas y lista por WhatsApp, turnos de mostrador (llaves, cortes, color) y panel.' }
+  { carpeta: 'ferreteria', nombre: 'Ferretería', disenos: 5, txt: 'Tienda con medidas y lista por WhatsApp, turnos de mostrador (llaves, cortes, color) y panel.' },
+  { carpeta: 'gimnasio', nombre: 'Gimnasio', disenos: 5, txt: 'Tres con clases, cupos, clase de prueba y panel de socios. Dos más simples, sin turnos, directo a WhatsApp.' }
 ];
 document.getElementById('lista').innerHTML = DEMOS.map((d, i) => `<li><a href="${d.carpeta}/index.html"><span class="n">${String(i + 1).padStart(2, '0')}</span><span><h2>${d.nombre}</h2><span class="d">${d.txt}</span></span><span class="c">${d.disenos} diseños <i aria-hidden="true">→</i></span></a></li>`).join('');
 </script>

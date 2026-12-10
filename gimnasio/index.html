@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Páginas web para gimnasios · Medida Web</title>
+<meta name="description" content="Cinco diseños premium para gimnasios: tres con reservas y panel, dos más simples. Elegí abajo el que más te guste.">
+<style>
+  :root { --bar: 68px; --fondo: #111114; --texto: #f3f0ea; --suave: #9a958d; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #26242a; color: var(--texto); font: 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #escena { position: fixed; inset: 0 0 calc(var(--bar) + env(safe-area-inset-bottom)) 0; display: flex; justify-content: center; align-items: stretch; }
+  #tel { width: 100%; height: 100%; overflow: hidden; background: #0b0b0d; }
+  #tel iframe { display: block; border: 0; width: 100%; height: 100%; background: transparent; }
+  body.cel #escena { align-items: center; padding: 14px 0; background: radial-gradient(circle at 50% 30%, #35323b, #1c1b20); }
+  body.cel #tel { width: 390px; max-width: calc(100% - 24px); height: min(100%, 844px); border-radius: 30px; box-shadow: 0 0 0 9px #0b0b0d, 0 24px 70px rgba(0,0,0,.55); }
+  body.cel #tel iframe { width: calc(100% + var(--sb, 0px)); }
+  #barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 8px; min-height: var(--bar); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid #2e2d33; }
+  .flecha, .vista button, .abrir { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: 1px solid #3a3940; border-radius: 12px; background: #1c1b20; color: var(--texto); font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 12px; }
+  .flecha { font-size: 20px; padding: 0; }
+  .flecha:hover, .vista button:hover, .abrir:hover { border-color: #6a6872; }
+  #pastillas { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: 2px; }
+  #pastillas::-webkit-scrollbar { display: none; }
+  .pastilla { flex: 0 0 auto; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 44px; padding: 4px 14px; border: 1px solid #3a3940; border-radius: 12px; background: #1c1b20; color: #cfcac2; font: inherit; text-align: left; cursor: pointer; }
+  .pastilla b { font-size: 14px; color: #fff; font-weight: 600; }
+  .pastilla small { font-size: 11px; color: var(--suave); max-width: 24ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pastilla:hover { border-color: #6a6872; }
+  .pastilla[aria-current="true"] { background: var(--texto); border-color: var(--texto); }
+  .pastilla[aria-current="true"] b { color: #111; }
+  .pastilla[aria-current="true"] small { color: #555; }
+  .vista { display: flex; gap: 6px; }
+  .vista button[aria-pressed="true"] { background: var(--texto); color: #111; border-color: var(--texto); }
+  @media (max-width: 760px) {
+    .vista, .abrir { display: none; }
+    .pastilla small { display: none; }
+    .pastilla { justify-content: center; padding: 0 16px; }
+  }
+  @media (max-width: 420px) { .flecha { display: none; } }
+  noscript { position: fixed; inset: 0; background: #fff; color: #111; padding: 24px; z-index: 20; }
+</style>
+</head>
+<body>
+<div id="escena"><div id="tel"><iframe id="marco" title="Plantilla elegida" loading="eager"></iframe></div></div>
+<nav id="barra" aria-label="Elegir plantilla">
+  <button class="flecha" id="ant" type="button" aria-label="Plantilla anterior">‹</button>
+  <div id="pastillas" role="list"></div>
+  <button class="flecha" id="sig" type="button" aria-label="Plantilla siguiente">›</button>
+  <div class="vista" role="group" aria-label="Tamaño de pantalla">
+    <button type="button" id="vPc" aria-pressed="true">Compu</button>
+    <button type="button" id="vCel" aria-pressed="false">Celular</button>
+  </div>
+  <a class="abrir" id="abrir" target="_blank" rel="noopener">Abrir sola ↗</a>
+</nav>
+<noscript>
+  <h1>Plantillas para gimnasios</h1>
+  <ul><li><a href="yunque/index.html">Diseño 1</a> — Industrial · cupos, reserva y panel</li><li><a href="cadencia/index.html">Diseño 2</a> — Spinning y fierros, sin turnos</li><li><a href="magnesio/index.html">Diseño 3</a> — Marcador de clases y panel</li><li><a href="largada/index.html">Diseño 4</a> — Pista de noche · tablero de salidas</li><li><a href="fierro/index.html">Diseño 5</a> — La barra y ¿a qué hora podés?, sin turnos</li></ul>
+</noscript>
+<script>
+(() => {
+  const LISTA = [{"slug": "yunque", "etiqueta": "Diseño 1", "nombre": "Yunque", "desc": "Industrial · cupos, reserva y panel"}, {"slug": "cadencia", "etiqueta": "Diseño 2", "nombre": "Cadencia", "desc": "Spinning y fierros, sin turnos"}, {"slug": "magnesio", "etiqueta": "Diseño 3", "nombre": "Magnesio", "desc": "Marcador de clases y panel"}, {"slug": "largada", "etiqueta": "Diseño 4", "nombre": "Largada", "desc": "Pista de noche · tablero de salidas"}, {"slug": "fierro", "etiqueta": "Diseño 5", "nombre": "Fierro", "desc": "La barra y ¿a qué hora podés?, sin turnos"}];
+  (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;top:-999px;width:100px;height:100px;overflow:scroll'; document.body.appendChild(d); const w = d.offsetWidth - d.clientWidth; d.remove(); document.documentElement.style.setProperty('--sb', w + 'px') })();
+  const marco = document.getElementById('marco'), cont = document.getElementById('pastillas'), abrir = document.getElementById('abrir');
+  let actual = -1;
+  LISTA.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pastilla'; b.setAttribute('role', 'listitem');
+    b.innerHTML = '<b>' + p.etiqueta + '</b><small>' + p.desc + '</small>';
+    b.addEventListener('click', () => elegir(i));
+    cont.appendChild(b);
+  });
+  function elegir(i, desdeHash) {
+    i = (i + LISTA.length) % LISTA.length;
+    if (i === actual) return;
+    actual = i;
+    const p = LISTA[i];
+    try { sessionStorage.removeItem('xload'); } catch (e) {} /* cada diseño vuelve a mostrar la animación del nombre al abrirse */
+    marco.src = p.slug + '/index.html';
+    abrir.href = p.slug + '/index.html';
+    document.title = p.etiqueta + ' · Plantillas para gimnasios';
+    [...cont.children].forEach((el, k) => { el.setAttribute('aria-current', k === i ? 'true' : 'false'); if (k === i) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
+    if (!desdeHash) { try { history.replaceState(null, '', '#' + p.slug); } catch (e) { location.hash = p.slug; } }
+  }
+  function desdeHash() {
+    const k = LISTA.findIndex(p => '#' + p.slug === location.hash);
+    elegir(k >= 0 ? k : (actual < 0 ? 0 : actual), true);
+  }
+  document.getElementById('ant').addEventListener('click', () => elegir(actual - 1));
+  document.getElementById('sig').addEventListener('click', () => elegir(actual + 1));
+  addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowLeft') elegir(actual - 1); if (e.key === 'ArrowRight') elegir(actual + 1); });
+  addEventListener('hashchange', desdeHash);
+  const vPc = document.getElementById('vPc'), vCel = document.getElementById('vCel');
+  function vista(cel) { document.body.classList.toggle('cel', cel); vCel.setAttribute('aria-pressed', cel); vPc.setAttribute('aria-pressed', !cel); }
+  vPc.addEventListener('click', () => vista(false));
+  vCel.addEventListener('click', () => vista(true));
+  /* vista Celular: se mueve arrastrando con el mouse (como con el dedo), con inercia; los toques siguen funcionando */
+  function arrastrarCel() {
+    let doc; try { doc = marco.contentDocument; } catch (e) { return; } if (!doc || doc.__cel) return; doc.__cel = true;
+    const st = doc.createElement('style'); st.textContent = 'html.cel-arr, html.cel-arr *{cursor:grabbing!important;user-select:none!important}'; doc.head.appendChild(st);
+    const win = marco.contentWindow; let ini = null, movio = false, v = 0, ult = 0, t0 = 0, raf = 0;
+    const scroller = el => { for (let n = el; n && n !== doc.body; n = n.parentElement) { const cs = win.getComputedStyle(n); if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 2) return n; } return null; };
+    doc.addEventListener('pointerdown', e => { if (!document.body.classList.contains('cel') || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('input,textarea,select,[contenteditable]')) return; cancelAnimationFrame(raf); ini = { y: e.clientY, x: e.clientX, el: scroller(e.target) }; movio = false; ult = e.clientY; t0 = performance.now(); v = 0; }, true);
+    doc.addEventListener('pointermove', e => { if (!ini) return; const dy = e.clientY - ult; if (!movio && Math.abs(e.clientY - ini.y) > 6 && Math.abs(e.clientY - ini.y) > Math.abs(e.clientX - ini.x)) { movio = true; doc.documentElement.classList.add('cel-arr'); }
+      if (movio) { e.preventDefault(); (ini.el || win).scrollBy(0, -dy); const now = performance.now(); v = -dy / Math.max(1, now - t0) * 16; t0 = now; } ult = e.clientY; }, true);
+    const fin = () => { if (!ini) return; const el = ini.el; ini = null; doc.documentElement.classList.remove('cel-arr'); if (!movio) return;
+      const paso = () => { v *= .94; if (Math.abs(v) < .4) return; (el || win).scrollBy(0, v); raf = requestAnimationFrame(paso); }; raf = requestAnimationFrame(paso);
+      setTimeout(() => { movio = false; }, 0); };
+    doc.addEventListener('pointerup', fin, true); doc.addEventListener('pointercancel', fin, true); win.addEventListener('blur', fin);
+    doc.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); movio = false; } }, true);
+    doc.addEventListener('dragstart', e => { if (document.body.classList.contains('cel')) e.preventDefault(); }, true);
+  }
+  marco.addEventListener('load', arrastrarCel);
+  desdeHash();
+})();
+</script>
+</body>
+</html>
