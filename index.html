@@ -41,6 +41,7 @@ const DEMOS = [
   { carpeta: 'ferreteria', nombre: 'Ferretería', disenos: 5, txt: 'Tienda con medidas y lista por WhatsApp, turnos de mostrador (llaves, cortes, color) y panel.' },
   { carpeta: 'gimnasio', nombre: 'Gimnasio', disenos: 5, txt: 'Tres con clases, cupos, clase de prueba y panel de socios. Dos más simples, sin turnos, directo a WhatsApp.' },
   { carpeta: 'heladeria', nombre: 'Heladería', disenos: 5, txt: 'Armá tu helado con sabores, tortas para cumpleaños, delivery tipo app y planes de potes. Sin turnos, pedido por WhatsApp y panel.' }
+  { carpeta: 'panaderia', nombre: 'Panadería', disenos: 5, txt: 'Qué sale del horno y a qué hora, cajas de facturas, combos por momento del día, mesas para eventos y pan de masa madre. Sin turnos, pedido por WhatsApp y panel.' },
 ];
 document.getElementById('lista').innerHTML = DEMOS.map((d, i) => `<li><a href="${d.carpeta}/index.html"><span class="n">${String(i + 1).padStart(2, '0')}</span><span><h2>${d.nombre}</h2><span class="d">${d.txt}</span></span><span class="c">${d.disenos} diseños <i aria-hidden="true">→</i></span></a></li>`).join('');
 </script>
